@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f8f8f8; padding: 24px; font-family: 'Montserrat', sans-serif; }
+  .row { display: flex; gap: 16px; align-items: stretch; }
+  .label { font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(33,31,37,0.35); margin-bottom: 6px; }
+
+  .radius-grid { display: flex; gap: 12px; flex: 1; }
+  .rbox { flex: 1; background: #211f25; display: flex; align-items: center; justify-content: center; height: 52px; }
+  .rbox .v { font-size: 10px; color: rgba(255,255,255,0.6); letter-spacing: 0.08em; }
+
+  .shadow-grid { display: flex; gap: 16px; flex: 1.2; }
+  .sbox { flex: 1; background: #fff; border-radius: 8px; height: 52px; display: flex; align-items: center; justify-content: center; }
+  .sbox .v { font-size: 10px; color: rgba(33,31,37,0.5); letter-spacing: 0.06em; }
+</style>
+</head>
+<body>
+
+<div class="label">Border Radius</div>
+<div class="radius-grid" style="margin-bottom:20px;">
+  <div style="flex:1; text-align:center;">
+    <div class="rbox" style="border-radius:4px;"><span class="v">4px</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--radius-sm · images</div>
+  </div>
+  <div style="flex:1; text-align:center;">
+    <div class="rbox" style="border-radius:8px;"><span class="v">8px</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--radius-md · buttons, cards</div>
+  </div>
+  <div style="flex:1; text-align:center;">
+    <div class="rbox" style="border-radius:12px;"><span class="v">12px</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--radius-lg · large containers</div>
+  </div>
+</div>
+
+<div class="label">Shadow Scale</div>
+<div class="shadow-grid">
+  <div style="flex:1; text-align:center;">
+    <div class="sbox" style="box-shadow:0 2px 12px rgba(33,31,37,0.05);"><span class="v">subtle</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--shadow-subtle</div>
+  </div>
+  <div style="flex:1; text-align:center;">
+    <div class="sbox" style="box-shadow:0 4px 24px rgba(33,31,37,0.05);"><span class="v">card</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--shadow-card</div>
+  </div>
+  <div style="flex:1; text-align:center;">
+    <div class="sbox" style="box-shadow:0 8px 40px rgba(33,31,37,0.08);"><span class="v">raise</span></div>
+    <div style="font-size:10px;color:rgba(33,31,37,0.4);margin-top:4px;">--shadow-raise</div>
+  </div>
+</div>
+
+</body>
+</html>

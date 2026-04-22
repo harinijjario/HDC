@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harborne Dental Collaborative — Website UI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; }
+  body { background: #fcfcfc; font-family: 'Manrope', sans-serif; color: #18181b; }
+  #root { min-height: 100vh; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="TreatmentCard.jsx"></script>
+<script type="text/babel" src="TeamSection.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+
+<script type="text/babel">
+
+// ── Shared button styles ─────────────────────────────────────
+const pillPrimary = {
+  fontFamily: "'Manrope', sans-serif", fontWeight: 600, fontSize: '12px',
+  letterSpacing: '0.16em', textTransform: 'uppercase',
+  background: '#c0c4c9', color: '#18181b',
+  padding: '14px 30px', borderRadius: '9999px', border: '1px solid #c0c4c9',
+  cursor: 'pointer', transition: 'all 0.3s ease',
+};
+const pillSecondaryDark = {
+  fontFamily: "'Manrope', sans-serif", fontWeight: 600, fontSize: '12px',
+  letterSpacing: '0.16em', textTransform: 'uppercase',
+  background: 'transparent', color: '#ffffff',
+  padding: '14px 30px', borderRadius: '9999px', border: '1px solid #c0c4c9',
+  cursor: 'pointer', transition: 'all 0.3s ease',
+};
+
+// ── Quote band ───────────────────────────────────────────────
+const QuoteBand = ({ onCta }) => {
+  const s = {
+    section: { background:'#c0c4c9', padding:'88px 48px', position:'relative', overflow:'hidden' },
+    inner: { maxWidth:'1280px', margin:'0 auto', display:'grid', gridTemplateColumns:'1.2fr 1fr', gap:'80px', alignItems:'center' },
+    quote: { fontFamily:"'Outfit', sans-serif", fontWeight:400, fontSize:'clamp(26px,2.6vw,36px)', color:'#18181b', lineHeight:1.3, letterSpacing:'-0.02em' },
+    cite: { fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'rgba(24,24,27,0.55)', marginTop:'22px' },
+    cta: { display:'flex', flexDirection:'column', gap:'16px' },
+    ctaHeading: { fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'32px', color:'#18181b', lineHeight:1.15, letterSpacing:'-0.02em' },
+    ctaSub: { fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'rgba(24,24,27,0.65)', lineHeight:1.75, maxWidth:'400px' },
+    btn: { ...pillPrimary, background:'#18181b', color:'#ffffff', borderColor:'#18181b', alignSelf:'flex-start', marginTop:'8px' },
+    mark: { fontFamily:"'Outfit', sans-serif", fontWeight:300, fontSize:'140px', color:'rgba(24,24,27,0.08)', position:'absolute', top:'20px', left:'40px', lineHeight:1 },
+  };
+  return (
+    <section style={s.section}>
+      <div style={s.mark}>"</div>
+      <div style={s.inner}>
+        <div>
+          <div style={s.quote}>The level of care and attention I received was unlike anything I'd experienced at a dental practice before.</div>
+          <div style={s.cite}>— Patient · Invisible Aligner Treatment · 2024</div>
+        </div>
+        <div style={s.cta}>
+          <div style={s.ctaHeading}>Ready to begin your journey?</div>
+          <div style={s.ctaSub}>Book a no-obligation consultation with one of our specialists. We will take the time to understand your goals and outline the most appropriate treatment pathway.</div>
+          <button style={s.btn} onClick={onCta}>Book a Consultation →</button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Patient journey ──────────────────────────────────────────
+const PatientJourney = () => {
+  const steps = [
+    { num:'01', title:'Initial Consultation', desc:'A thorough examination and honest conversation about your goals, expectations, and the treatment options most suited to you.' },
+    { num:'02', title:'Treatment Planning',   desc:'Your specialist designs a precise, personalised treatment plan. You will receive a clear written outline of every stage.' },
+    { num:'03', title:'Active Treatment',     desc:'We carry out treatment with care and precision. Regular review appointments ensure everything progresses as planned.' },
+    { num:'04', title:'Long-Term Maintenance',desc:'We support you through retention and maintenance to protect your results for years to come.' },
+  ];
+  const s = {
+    section: { background:'#fcfcfc', padding:'112px 48px' },
+    inner: { maxWidth:'1280px', margin:'0 auto' },
+    eyebrow: { fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'rgba(24,24,27,0.5)', marginBottom:'18px' },
+    heading: { fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'52px', lineHeight:1.05, letterSpacing:'-0.03em', color:'#18181b', margin:'0 0 64px' },
+    headingAccent: { color:'#c0c4c9', fontWeight:300 },
+    grid: { display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:'32px' },
+    num: { fontFamily:"'Outfit', sans-serif", fontWeight:300, fontSize:'56px', color:'rgba(24,24,27,0.15)', lineHeight:1, marginBottom:'18px', letterSpacing:'-0.02em' },
+    line: { width:'28px', height:'1px', background:'#c0c4c9', marginBottom:'16px' },
+    title: { fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'20px', color:'#18181b', lineHeight:1.2, letterSpacing:'-0.02em', marginBottom:'12px' },
+    desc: { fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'rgba(24,24,27,0.6)', lineHeight:1.7 },
+  };
+  return (
+    <section style={s.section}>
+      <div style={s.inner}>
+        <div style={s.eyebrow}>What to Expect</div>
+        <h2 style={s.heading}>The patient <span style={s.headingAccent}>journey.</span></h2>
+        <div style={s.grid}>
+          {steps.map((st,i)=>(
+            <div key={i}>
+              <div style={s.num}>{st.num}</div>
+              <div style={s.line}/>
+              <div style={s.title}>{st.title}</div>
+              <div style={s.desc}>{st.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ── Booking modal ────────────────────────────────────────────
+const BookingModal = ({ onClose }) => {
+  const [step, setStep] = React.useState(1);
+  const overlay = { position:'fixed', inset:0, background:'rgba(24,24,27,0.7)', zIndex:1000, display:'flex', alignItems:'center', justifyContent:'center', padding:'24px', backdropFilter:'blur(8px)' };
+  const modal = { background:'#fcfcfc', borderRadius:'4px', width:'100%', maxWidth:'560px', overflow:'hidden', boxShadow:'0 24px 80px rgba(0,0,0,0.4)' };
+  const mHead = { background:'#18181b', padding:'32px 36px', display:'flex', justifyContent:'space-between', alignItems:'flex-start' };
+  const mBody = { padding:'36px' };
+  const label = { fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(24,24,27,0.65)', marginBottom:'8px', display:'block' };
+  const input = { width:'100%', padding:'12px 16px', borderRadius:'4px', border:'1px solid rgba(24,24,27,0.18)', background:'#fff', fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'#18181b', outline:'none', marginBottom:'18px' };
+  const btn = { ...pillPrimary, width:'100%', marginTop:'12px' };
+
+  return (
+    <div style={overlay} onClick={onClose}>
+      <div style={modal} onClick={e=>e.stopPropagation()}>
+        <div style={mHead}>
+          <div>
+            <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.24em', textTransform:'uppercase', color:'#c0c4c9', marginBottom:'8px'}}>Harborne Dental Collaborative</div>
+            <div style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'26px', color:'#fff', lineHeight:1.1, letterSpacing:'-0.02em'}}>Book a Consultation</div>
+          </div>
+          <button onClick={onClose} style={{background:'none', border:'none', color:'rgba(255,255,255,0.5)', fontSize:'22px', cursor:'pointer', lineHeight:1}}>×</button>
+        </div>
+        <div style={mBody}>
+          {step === 1 && (<>
+            <div style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'20px', color:'#18181b', marginBottom:'26px', letterSpacing:'-0.02em'}}>Your details</div>
+            <label style={label}>Full Name</label><input style={input} placeholder="e.g. Sarah Johnson"/>
+            <label style={label}>Email Address</label><input style={input} placeholder="sarah@example.co.uk"/>
+            <label style={label}>Telephone</label><input style={input} placeholder="07700 000 000"/>
+            <label style={label}>Treatment Interest</label>
+            <select style={{...input, marginBottom:0}}><option>Invisible Aligners</option><option>Fixed Braces</option><option>Teeth Whitening</option><option>Dental Implants</option><option>Composite Bonding</option><option>General Enquiry</option></select>
+            <button style={btn} onClick={()=>setStep(2)}>Continue →</button>
+          </>)}
+          {step === 2 && (<>
+            <div style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'20px', color:'#18181b', marginBottom:'26px', letterSpacing:'-0.02em'}}>Preferred appointment</div>
+            <label style={label}>Preferred Date</label><input style={input} type="date"/>
+            <label style={label}>Preferred Time</label><select style={input}><option>Morning (8:30 – 12:00)</option><option>Afternoon (12:00 – 17:00)</option><option>Evening (17:00 – 19:00)</option></select>
+            <label style={label}>Additional Notes</label><textarea style={{...input, height:'90px', resize:'vertical'}} placeholder="Tell us anything that would help us prepare…"/>
+            <button style={btn} onClick={()=>setStep(3)}>Request Consultation →</button>
+            <div style={{textAlign:'center', marginTop:'14px', fontFamily:"'Manrope', sans-serif", fontSize:'11px', color:'rgba(24,24,27,0.5)', cursor:'pointer', letterSpacing:'0.1em', textTransform:'uppercase'}} onClick={()=>setStep(1)}>← Back</div>
+          </>)}
+          {step === 3 && (
+            <div style={{textAlign:'center', padding:'28px 0'}}>
+              <svg width="56" height="56" viewBox="0 0 48 48" fill="none" style={{margin:'0 auto 24px', display:'block'}}>
+                <circle cx="24" cy="24" r="23" stroke="#c0c4c9" strokeWidth="1.5"/>
+                <path d="M15 24l6 6 12-12" stroke="#18181b" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <div style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'26px', color:'#18181b', marginBottom:'14px', letterSpacing:'-0.02em'}}>Request received</div>
+              <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'rgba(24,24,27,0.55)', lineHeight:1.7, marginBottom:'26px', maxWidth:'380px', margin:'0 auto 26px'}}>Thank you. A member of our team will be in touch within one working day to confirm your consultation.</div>
+              <button style={{...btn, width:'auto', padding:'13px 32px'}} onClick={onClose}>Close</button>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ── App shell ────────────────────────────────────────────────
+const App = () => {
+  const saved = (() => { try { return localStorage.getItem('hdc_page') || 'home'; } catch(e) { return 'home'; } })();
+  const [page, setPage] = React.useState(saved);
+  const [bookingOpen, setBookingOpen] = React.useState(false);
+
+  const navigate = (p) => { setPage(p); try { localStorage.setItem('hdc_page', p); } catch(e){} window.scrollTo({top:0}); };
+  window.__navigate = navigate;
+  window.__openBooking = () => setBookingOpen(true);
+
+  const headerTheme = page === 'team' ? 'dark' : 'light';
+
+  return (
+    <div>
+      <Header activePage={page} theme={headerTheme} />
+
+      {page === 'home' && (<>
+        <Hero onCta={()=>setBookingOpen(true)} onExplore={()=>navigate('treatments')}/>
+        <TreatmentsSection onTreatmentClick={()=>navigate('treatments')} />
+        <QuoteBand onCta={()=>setBookingOpen(true)} />
+        <PatientJourney />
+        <TeamSection />
+        <Footer />
+      </>)}
+
+      {page === 'treatments' && (<>
+        <div style={{background:'#fcfcfc', padding:'96px 48px 0'}}>
+          <div style={{maxWidth:'1280px', margin:'0 auto'}}>
+            <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'rgba(24,24,27,0.5)', marginBottom:'18px'}}>What We Offer</div>
+            <h1 style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'72px', lineHeight:1.0, letterSpacing:'-0.035em', color:'#18181b', margin:'0 0 24px'}}>Our <span style={{color:'#c0c4c9', fontWeight:300}}>treatments.</span></h1>
+            <p style={{fontFamily:"'Manrope', sans-serif", fontSize:'15px', color:'rgba(24,24,27,0.6)', lineHeight:1.8, maxWidth:'560px', marginBottom:'56px'}}>Each treatment is planned and delivered by an experienced GDC-registered specialist. We take the time to understand your goals and recommend only what is appropriate for you.</p>
+          </div>
+        </div>
+        <TreatmentsSection />
+        <QuoteBand onCta={()=>setBookingOpen(true)} />
+        <Footer />
+      </>)}
+
+      {page === 'team' && (<>
+        <div style={{background:'#18181b', padding:'96px 48px 0'}}>
+          <div style={{maxWidth:'1280px', margin:'0 auto'}}>
+            <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'#c0c4c9', marginBottom:'18px'}}>Our Specialists</div>
+            <h1 style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'72px', lineHeight:1.0, letterSpacing:'-0.035em', color:'#ffffff', margin:'0 0 24px'}}>The people behind<br/><span style={{color:'#c0c4c9', fontWeight:300}}>your care.</span></h1>
+            <p style={{fontFamily:"'Manrope', sans-serif", fontSize:'15px', color:'rgba(255,255,255,0.55)', lineHeight:1.8, maxWidth:'520px', marginBottom:'56px'}}>Our team are GDC-registered specialists with years of post-graduate training and a shared commitment to outstanding patient outcomes.</p>
+          </div>
+        </div>
+        <TeamSection />
+        <Footer />
+      </>)}
+
+      {page === 'journey' && (<>
+        <div style={{background:'#fcfcfc', padding:'96px 48px 0'}}>
+          <div style={{maxWidth:'1280px', margin:'0 auto'}}>
+            <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'rgba(24,24,27,0.5)', marginBottom:'18px'}}>What to Expect</div>
+            <h1 style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'72px', lineHeight:1.0, letterSpacing:'-0.035em', color:'#18181b', margin:'0 0 56px'}}>The patient <span style={{color:'#c0c4c9', fontWeight:300}}>journey.</span></h1>
+          </div>
+        </div>
+        <PatientJourney />
+        <QuoteBand onCta={()=>setBookingOpen(true)} />
+        <Footer />
+      </>)}
+
+      {page === 'about' && (<>
+        <div style={{background:'#fcfcfc', padding:'96px 48px'}}>
+          <div style={{maxWidth:'1280px', margin:'0 auto', display:'grid', gridTemplateColumns:'1fr 1.2fr', gap:'80px', alignItems:'start'}}>
+            <div>
+              <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'rgba(24,24,27,0.5)', marginBottom:'18px'}}>The Practice</div>
+              <h1 style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'56px', lineHeight:1.05, letterSpacing:'-0.035em', color:'#18181b', marginBottom:'28px'}}>A considered space for <span style={{color:'#c0c4c9', fontWeight:300}}>considered care.</span></h1>
+              <p style={{fontFamily:"'Manrope', sans-serif", fontSize:'15px', color:'rgba(24,24,27,0.65)', lineHeight:1.85, marginBottom:'24px'}}>Our Harborne centre was designed from the ground up to feel unlike a conventional dental practice — calm, architectural, and free from clinical austerity.</p>
+              <p style={{fontFamily:"'Manrope', sans-serif", fontSize:'15px', color:'rgba(24,24,27,0.65)', lineHeight:1.85}}>Every surface, every light, and every moment of the patient journey has been carefully considered to create a space where you can feel genuinely at ease.</p>
+            </div>
+            <img src="../../assets/clinic-interior.png" alt="The practice" style={{width:'100%', aspectRatio:'4/5', objectFit:'cover', borderRadius:'4px'}}/>
+          </div>
+        </div>
+        <Footer />
+      </>)}
+
+      {page === 'contact' && (<>
+        <div style={{background:'#fcfcfc', padding:'112px 48px'}}>
+          <div style={{maxWidth:'1280px', margin:'0 auto', display:'grid', gridTemplateColumns:'1fr 1fr', gap:'80px', alignItems:'start'}}>
+            <div>
+              <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'11px', fontWeight:600, letterSpacing:'0.26em', textTransform:'uppercase', color:'rgba(24,24,27,0.5)', marginBottom:'18px'}}>Get in Touch</div>
+              <h1 style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'56px', lineHeight:1.05, letterSpacing:'-0.035em', color:'#18181b', marginBottom:'28px'}}>We'd love to <span style={{color:'#c0c4c9', fontWeight:300}}>hear from you.</span></h1>
+              <p style={{fontFamily:"'Manrope', sans-serif", fontSize:'14px', color:'rgba(24,24,27,0.6)', lineHeight:1.85, marginBottom:'40px', maxWidth:'440px'}}>Whether you have a question about a treatment, would like to book a consultation, or simply want to find out more about our practice — our team is here to help.</p>
+              <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'#18181b', lineHeight:2}}>
+                <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'rgba(24,24,27,0.45)', marginBottom:'8px'}}>Address</div>
+                123 High Street, Harborne, Birmingham B17 9PP<br/><br/>
+                <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'rgba(24,24,27,0.45)', marginBottom:'8px'}}>Telephone</div>
+                0121 496 0000<br/><br/>
+                <div style={{fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.2em', textTransform:'uppercase', color:'rgba(24,24,27,0.45)', marginBottom:'8px'}}>Email</div>
+                hello@harborne.dental
+              </div>
+            </div>
+            <div style={{background:'#ffffff', borderRadius:'4px', padding:'44px', boxShadow:'0 4px 24px rgba(24,24,27,0.06)', border:'1px solid rgba(24,24,27,0.06)'}}>
+              <div style={{fontFamily:"'Outfit', sans-serif", fontWeight:500, fontSize:'24px', color:'#18181b', marginBottom:'32px', letterSpacing:'-0.02em'}}>Send us a message</div>
+              {['Full Name','Email Address','Telephone'].map(l=>(
+                <div key={l} style={{marginBottom:'18px'}}>
+                  <label style={{display:'block', fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(24,24,27,0.65)', marginBottom:'8px'}}>{l}</label>
+                  <input style={{width:'100%', padding:'12px 16px', borderRadius:'4px', border:'1px solid rgba(24,24,27,0.18)', background:'#fcfcfc', fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'#18181b', outline:'none'}}/>
+                </div>
+              ))}
+              <div style={{marginBottom:'22px'}}>
+                <label style={{display:'block', fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.14em', textTransform:'uppercase', color:'rgba(24,24,27,0.65)', marginBottom:'8px'}}>Message</label>
+                <textarea style={{width:'100%', padding:'12px 16px', borderRadius:'4px', border:'1px solid rgba(24,24,27,0.18)', background:'#fcfcfc', fontFamily:"'Manrope', sans-serif", fontSize:'13px', color:'#18181b', outline:'none', height:'130px', resize:'vertical'}}/>
+              </div>
+              <button style={{...pillPrimary, width:'100%'}}>Send Message</button>
+            </div>
+          </div>
+        </div>
+        <Footer />
+      </>)}
+
+      {bookingOpen && <BookingModal onClose={()=>setBookingOpen(false)} />}
+
+      {/* Floating prototype nav */}
+      <div style={{position:'fixed', bottom:'20px', left:'50%', transform:'translateX(-50%)', background:'#18181b', borderRadius:'9999px', padding:'6px 8px', display:'flex', gap:'2px', zIndex:500, boxShadow:'0 12px 40px rgba(0,0,0,0.35)', border:'1px solid rgba(192,196,201,0.15)'}}>
+        {[['home','Home'],['treatments','Treatments'],['team','Team'],['journey','Journey'],['about','Practice'],['contact','Contact']].map(([p,l])=>(
+          <button key={p} onClick={()=>navigate(p)} style={{fontFamily:"'Manrope', sans-serif", fontSize:'10px', fontWeight:600, letterSpacing:'0.14em', textTransform:'uppercase', background: page===p ? '#c0c4c9' : 'transparent', color: page===p ? '#18181b' : 'rgba(255,255,255,0.55)', border:'none', padding:'8px 14px', borderRadius:'9999px', cursor:'pointer', transition:'all 0.2s ease'}}>{l}</button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

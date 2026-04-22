@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" fill="none">
+  <rect width="320" height="80" fill="#211f25"></rect>
+  <path d="M28 18 C28 18 22 18 20 24 C18 30 20 44 24 50 C26 54 28 58 32 58 C36 58 38 54 40 58 C42 62 44 58 46 50 C50 44 52 30 50 24 C48 18 42 18 42 18 C42 18 40 22 35 22 C30 22 28 18 28 18Z" fill="#ac8d5a" opacity="0.9"></path>
+  <text x="64" y="34" font-family="Georgia, serif" font-weight="300" font-size="18" fill="#ffffff" letter-spacing="1">Harborne Dental</text>
+  <text x="64" y="56" font-family="Georgia, serif" font-weight="300" font-size="13" fill="#ac8d5a" letter-spacing="3">COLLABORATIVE</text>
+</svg>

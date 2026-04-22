@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  body { margin: 0; background: #fff; padding: 24px; font-family: 'Montserrat', sans-serif; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(33,31,37,0.08); background: #fff; min-width: 180px; flex: 1; }
+  .dot { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; }
+  .label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: #211f25; }
+  .val { font-size: 11px; color: rgba(33,31,37,0.45); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="chip"><div class="dot" style="background:#211f25;"></div><div><div class="label">Text Primary</div><div class="val">--color-text-primary</div></div></div>
+  <div class="chip"><div class="dot" style="background:rgba(33,31,37,0.4);"></div><div><div class="label">Text Secondary</div><div class="val">--color-text-secondary</div></div></div>
+  <div class="chip"><div class="dot" style="background:#ffffff; border:1px solid #eee;"></div><div><div class="label">Text on Dark</div><div class="val">--color-text-on-dark</div></div></div>
+  <div class="chip"><div class="dot" style="background:#ac8d5a;"></div><div><div class="label">CTA BG</div><div class="val">--color-cta-bg</div></div></div>
+  <div class="chip"><div class="dot" style="background:rgba(172,141,90,0.12); border:1px solid rgba(172,141,90,0.3);"></div><div><div class="label">Accent Subtle</div><div class="val">--color-accent-subtle</div></div></div>
+  <div class="chip"><div class="dot" style="background:rgba(33,31,37,0.08); border:1px solid #ddd;"></div><div><div class="label">Border Default</div><div class="val">--color-border</div></div></div>
+</div>
+</body>
+</html>

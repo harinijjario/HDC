@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f8f8f8; padding: 24px 28px; font-family: 'Montserrat', sans-serif; }
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-bottom: 1px solid rgba(33,31,37,0.06); }
+  tr:last-child { border-bottom: none; }
+  td { padding: 8px 4px; vertical-align: middle; }
+  .token { font-size: 11px; font-weight: 600; color: #ac8d5a; letter-spacing: 0.08em; width: 80px; }
+  .px    { font-size: 11px; color: rgba(33,31,37,0.4); width: 50px; }
+  .bar-wrap { width: 100%; }
+  .bar   { height: 10px; background: #211f25; border-radius: 2px; }
+  .usage { font-size: 11px; color: rgba(33,31,37,0.45); padding-left: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<table>
+  <tr><td class="token">--space-1</td><td class="px">4px</td><td class="bar-wrap"><div class="bar" style="width:4px;opacity:0.3;"></div></td><td class="usage">Icon gap</td></tr>
+  <tr><td class="token">--space-2</td><td class="px">8px</td><td class="bar-wrap"><div class="bar" style="width:8px;opacity:0.35;"></div></td><td class="usage">Tight inline gap</td></tr>
+  <tr><td class="token">--space-4</td><td class="px">16px</td><td class="bar-wrap"><div class="bar" style="width:16px;opacity:0.4;"></div></td><td class="usage">Base unit</td></tr>
+  <tr><td class="token">--space-6</td><td class="px">24px</td><td class="bar-wrap"><div class="bar" style="width:24px;opacity:0.5;"></div></td><td class="usage">Card padding</td></tr>
+  <tr><td class="token">--space-8</td><td class="px">32px</td><td class="bar-wrap"><div class="bar" style="width:32px;opacity:0.55;"></div></td><td class="usage">Component gap</td></tr>
+  <tr><td class="token">--space-12</td><td class="px">48px</td><td class="bar-wrap"><div class="bar" style="width:48px;opacity:0.6;"></div></td><td class="usage">Section sub-gap</td></tr>
+  <tr><td class="token">--space-16</td><td class="px">64px</td><td class="bar-wrap"><div class="bar" style="width:64px;opacity:0.65;"></div></td><td class="usage">Section pad sm</td></tr>
+  <tr><td class="token">--space-24</td><td class="px">96px</td><td class="bar-wrap"><div class="bar" style="width:96px;opacity:0.75;"></div></td><td class="usage">Section pad md</td></tr>
+  <tr><td class="token">--space-32</td><td class="px">128px</td><td class="bar-wrap"><div class="bar" style="width:128px;opacity:0.85;"></div></td><td class="usage">Section pad lg</td></tr>
+</table>
+</body>
+</html>

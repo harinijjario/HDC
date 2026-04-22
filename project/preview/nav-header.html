@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f8f8f8; }
+  nav { display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 72px; background: #f8f8f8; border-bottom: 1px solid rgba(33,31,37,0.08); }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; }
+  .logo-text { display: flex; flex-direction: column; gap: 1px; }
+  .logo-name { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 16px; letter-spacing: 0.04em; color: #211f25; line-height: 1; }
+  .logo-sub { font-family: 'Montserrat', sans-serif; font-size: 8px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #ac8d5a; }
+  .nav-links { display: flex; align-items: center; gap: 32px; }
+  .nav-link { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: #211f25; text-decoration: none; opacity: 0.75; }
+  .nav-link:hover { opacity: 1; }
+  .nav-link.active { opacity: 1; color: #ac8d5a; }
+  .nav-cta { font-family: 'Montserrat', sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; background: #ac8d5a; color: #fff; padding: 10px 20px; border-radius: 8px; text-decoration: none; }
+
+  .dark-nav { background: #211f25; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .dark-nav .logo-name { color: #fff; }
+  .dark-nav .nav-link { color: rgba(255,255,255,0.65); }
+  .dark-nav .nav-link.active { color: #ac8d5a; opacity: 1; }
+</style>
+</head>
+<body>
+<!-- Light nav -->
+<nav>
+  <a class="logo" href="#">
+    <svg class="logo-mark" viewBox="0 0 28 28" fill="none">
+      <path d="M14 3 C14 3 9 3 7 8 C5 13 7 21 10 24 C11.5 26 13 28 14 28 C15 28 16.5 26 18 24 C21 21 23 13 21 8 C19 3 14 3 14 3Z" fill="#ac8d5a" opacity="0.85"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Harborne Dental</span>
+      <span class="logo-sub">Collaborative</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="#">Treatments</a>
+    <a class="nav-link" href="#">Our Team</a>
+    <a class="nav-link" href="#">Patient Journey</a>
+    <a class="nav-link" href="#">About</a>
+    <a class="nav-link" href="#">Contact</a>
+  </div>
+  <a class="nav-cta" href="#">Book a Consultation</a>
+</nav>
+
+<!-- Dark nav -->
+<nav class="dark-nav" style="margin-top:2px;">
+  <a class="logo" href="#">
+    <svg class="logo-mark" viewBox="0 0 28 28" fill="none">
+      <path d="M14 3 C14 3 9 3 7 8 C5 13 7 21 10 24 C11.5 26 13 28 14 28 C15 28 16.5 26 18 24 C21 21 23 13 21 8 C19 3 14 3 14 3Z" fill="#ac8d5a" opacity="0.85"/>
+    </svg>
+    <div class="logo-text">
+      <span class="logo-name">Harborne Dental</span>
+      <span class="logo-sub">Collaborative</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="#">Treatments</a>
+    <a class="nav-link active" href="#">Our Team</a>
+    <a class="nav-link" href="#">Patient Journey</a>
+    <a class="nav-link" href="#">Contact</a>
+  </div>
+  <a class="nav-cta" href="#">Book a Consultation</a>
+</nav>
+</body>
+</html>

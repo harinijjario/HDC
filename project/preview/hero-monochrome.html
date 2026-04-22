@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harborne Dental Collaborative — Hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #fcfcfc;
+    font-family: 'Manrope', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: #18181b;
+    min-height: 100vh;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  .nav {
+    position: relative; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px 48px;
+    background: #fcfcfc;
+    border-bottom: 1px solid rgba(24,24,27,0.08);
+  }
+  .nav-logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+  .nav-logo img { width: 40px; height: 40px; object-fit: contain; }
+  .nav-logo-text { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+  .nav-logo-name {
+    font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 14px;
+    letter-spacing: 0.06em; color: #18181b; text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .nav-logo-sub {
+    font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 8px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: rgba(24,24,27,0.5);
+    white-space: nowrap;
+  }
+  .nav-links { display: flex; gap: 28px; margin-left: auto; margin-right: 32px; }
+  .nav-link {
+    font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 12px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: #18181b;
+    text-decoration: none; opacity: 0.75; transition: opacity 0.3s ease;
+  }
+  .nav-link:hover, .nav-link.active { opacity: 1; }
+  .nav-link.active {
+    position: relative;
+  }
+  .nav-link.active::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -6px;
+    height: 1px; background: #c0c4c9;
+  }
+  .nav-cta {
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    background: #c0c4c9; color: #18181b;
+    padding: 12px 24px; border-radius: 9999px; border: none; cursor: pointer;
+    transition: background 0.3s ease;
+  }
+  .nav-cta:hover { background: #a8acb2; }
+
+  /* ─── HERO LAYOUT ─────────────────────────── */
+  .hero {
+    position: relative; min-height: calc(100vh - 88px);
+    display: grid;
+    grid-template-columns: minmax(520px, 45%) 1fr;
+  }
+
+  /* Left: dark editorial copy panel */
+  .hero-left {
+    background: #18181b;
+    padding: 72px 64px 96px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left::before {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, transparent 0%, rgba(192,196,201,0.25) 20%, rgba(192,196,201,0.25) 80%, transparent 100%);
+  }
+
+  .eyebrow-row {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 36px;
+  }
+  .eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: #c0c4c9;
+  }
+  .eyebrow {
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 11px;
+    letter-spacing: 0.26em; text-transform: uppercase; color: #c0c4c9;
+  }
+
+  .headline {
+    font-family: 'Outfit', sans-serif; font-weight: 500;
+    font-size: clamp(48px, 5.6vw, 78px); line-height: 0.98;
+    letter-spacing: -0.035em; color: #ffffff;
+    margin-bottom: 28px;
+  }
+  .headline em {
+    font-style: normal; font-weight: 300; color: #c0c4c9;
+  }
+
+  .lede {
+    font-family: 'Manrope', sans-serif; font-weight: 400; font-size: 15px;
+    line-height: 1.75; color: rgba(255,255,255,0.65);
+    max-width: 440px; margin-bottom: 44px;
+  }
+
+  .btn-row { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 56px; }
+  .btn {
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 12px;
+    letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 15px 32px; border-radius: 9999px; cursor: pointer;
+    transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: #c0c4c9; color: #18181b; border-color: #c0c4c9;
+  }
+  .btn-primary:hover { background: #a8acb2; border-color: #a8acb2; }
+  .btn-secondary {
+    background: transparent; color: #ffffff; border-color: #c0c4c9;
+  }
+  .btn-secondary:hover { background: rgba(192,196,201,0.08); }
+
+  .btn-arrow {
+    display: inline-block; transition: transform 0.3s ease;
+  }
+  .btn:hover .btn-arrow { transform: translateX(3px); }
+
+  /* Metrics strip */
+  .metrics {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 32px; padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .metric-num {
+    font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 34px;
+    line-height: 1; color: #ffffff; letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  .metric-num .unit { color: #c0c4c9; font-weight: 300; }
+  .metric-label {
+    font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 10px;
+    letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4);
+    line-height: 1.4;
+  }
+
+  /* Right: clinic photo canvas */
+  .hero-right {
+    position: relative;
+    background: url('../assets/clinic-interior.png') center/cover no-repeat;
+    min-height: calc(100vh - 88px);
+  }
+  .hero-right::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(24,24,27,0.15) 0%, rgba(24,24,27,0) 40%, rgba(24,24,27,0.2) 100%);
+    pointer-events: none;
+  }
+
+  /* Floating caption card over photo */
+  .photo-card {
+    position: absolute; bottom: 48px; right: 48px;
+    background: rgba(252, 252, 252, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(192,196,201,0.4);
+    padding: 24px 28px; max-width: 320px;
+    border-radius: 4px;
+  }
+  .photo-card-label {
+    font-family: 'Manrope', sans-serif; font-weight: 600; font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: rgba(24,24,27,0.55);
+    margin-bottom: 10px;
+  }
+  .photo-card-text {
+    font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 18px;
+    line-height: 1.35; color: #18181b; letter-spacing: -0.01em;
+  }
+  .photo-card-meta {
+    display: flex; align-items: center; gap: 8px; margin-top: 14px;
+    padding-top: 14px; border-top: 1px solid rgba(24,24,27,0.1);
+    font-family: 'Manrope', sans-serif; font-size: 11px; color: rgba(24,24,27,0.5);
+    letter-spacing: 0.04em;
+  }
+  .photo-card-meta::before {
+    content: ''; display: inline-block; width: 4px; height: 4px;
+    border-radius: 50%; background: #c0c4c9;
+  }
+
+  /* Vertical side label */
+  .vertical-label {
+    position: absolute; top: 50%; right: 20px; transform: translateY(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+    font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 10px;
+    letter-spacing: 0.36em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); mix-blend-mode: difference;
+  }
+
+  /* Bottom scroll cue on left panel */
+  .scroll-cue {
+    position: absolute; bottom: 36px; left: 64px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'Manrope', sans-serif; font-weight: 500; font-size: 10px;
+    letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.35);
+  }
+  .scroll-line {
+    width: 36px; height: 1px; background: rgba(192,196,201,0.4);
+    position: relative; overflow: hidden;
+  }
+  .scroll-line::after {
+    content: ''; position: absolute; left: -36px; top: 0; width: 36px; height: 1px;
+    background: #c0c4c9;
+    animation: scroll-sweep 2.4s ease-in-out infinite;
+  }
+  @keyframes scroll-sweep {
+    0% { left: -36px; }
+    60%, 100% { left: 36px; }
+  }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { min-height: 50vh; }
+    .hero-left { padding: 64px 32px 72px; }
+    .nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <img src="../assets/logo-dark.png" alt="Harborne Dental Collaborative">
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Harborne Dental</span>
+      <span class="nav-logo-sub">Collaborative</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link active" href="#">Treatments</a>
+    <a class="nav-link" href="#">Our Specialists</a>
+    <a class="nav-link" href="#">The Practice</a>
+    <a class="nav-link" href="#">Patient Journey</a>
+    <a class="nav-link" href="#">Contact</a>
+  </div>
+  <button class="nav-cta">Book a Consultation</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow-row">
+      <span class="eyebrow-dot"></span>
+      <span class="eyebrow">Specialist Aesthetic Dentistry · Birmingham</span>
+    </div>
+
+    <h1 class="headline">
+      Considered care.<br>
+      <em>Refined results.</em>
+    </h1>
+
+    <p class="lede">
+      A specialist orthodontic and aesthetic dental centre in the heart of Harborne — where clinical precision meets architectural calm. We specialise in outcomes that look, and feel, effortlessly natural.
+    </p>
+
+    <div class="btn-row">
+      <button class="btn btn-primary">
+        Book a Consultation
+        <span class="btn-arrow">→</span>
+      </button>
+      <button class="btn btn-secondary">
+        Explore Treatments
+      </button>
+    </div>
+
+    <div class="metrics">
+      <div>
+        <div class="metric-num">15<span class="unit">+</span></div>
+        <div class="metric-label">Years of specialist practice</div>
+      </div>
+      <div>
+        <div class="metric-num">4<span class="unit">.9</span></div>
+        <div class="metric-label">Patient satisfaction rating</div>
+      </div>
+      <div>
+        <div class="metric-num">GDC<span class="unit"></span></div>
+        <div class="metric-label">Registered specialists</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero-right">
+    <div class="vertical-label">Harborne · Birmingham · B17</div>
+
+    <div class="photo-card">
+      <div class="photo-card-label">The Practice</div>
+      <div class="photo-card-text">A calm, architectural environment designed around the patient experience.</div>
+      <div class="photo-card-meta">Reception · Treatment Suites · Consulting Rooms</div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

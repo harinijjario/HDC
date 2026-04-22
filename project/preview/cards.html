@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #f8f8f8; padding: 28px; font-family: 'Montserrat', sans-serif; }
+  .row { display: flex; gap: 16px; }
+  .card { background: #fff; border-radius: 8px; box-shadow: 0 4px 24px rgba(33,31,37,0.05); overflow: hidden; flex: 1; }
+  .card-img { height: 100px; background: #e8e3dc; display: flex; align-items: center; justify-content: center; }
+  .card-img-placeholder { width: 48px; height: 48px; border-radius: 50%; background: rgba(172,141,90,0.2); border: 1px solid rgba(172,141,90,0.3); }
+  .card-body { padding: 18px 20px; }
+  .card-eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #ac8d5a; margin-bottom: 6px; }
+  .card-title { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: 20px; color: #211f25; line-height: 1.2; margin-bottom: 8px; }
+  .card-text { font-size: 12px; color: rgba(33,31,37,0.55); line-height: 1.65; }
+  .card-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #ac8d5a; text-decoration: none; }
+
+  .info-card { background: #fff; border-radius: 8px; border: 1px solid rgba(33,31,37,0.08); padding: 20px 22px; flex: 1; }
+  .info-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 44px; color: #211f25; line-height: 1; }
+  .info-label { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(33,31,37,0.4); margin-top: 6px; }
+
+  .dark-card { background: #211f25; border-radius: 8px; padding: 22px 24px; flex: 1; }
+  .dark-card .card-eyebrow { color: #ac8d5a; }
+  .dark-card .card-title { color: #fff; font-size: 18px; }
+  .dark-card .card-text { color: rgba(255,255,255,0.55); }
+</style>
+</head>
+<body>
+<div class="row" style="margin-bottom:14px;">
+  <div class="card">
+    <div class="card-img"><div class="card-img-placeholder"></div></div>
+    <div class="card-body">
+      <div class="card-eyebrow">Orthodontics</div>
+      <div class="card-title">Invisible Aligners</div>
+      <div class="card-text">Discreet tooth straightening designed around your lifestyle.</div>
+      <a class="card-link" href="#">Discover more →</a>
+    </div>
+  </div>
+  <div class="info-card">
+    <div class="card-eyebrow" style="font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#ac8d5a;margin-bottom:10px;">Experience</div>
+    <div class="info-number">15+</div>
+    <div class="info-label">Years of specialist practice</div>
+  </div>
+  <div class="dark-card">
+    <div class="card-eyebrow">Next Steps</div>
+    <div class="card-title" style="font-family:'Cormorant Garamond',serif;font-weight:300;font-size:20px;color:#fff;line-height:1.25;margin:8px 0;">Begin your consultation today</div>
+    <div class="card-text" style="font-size:12px;color:rgba(255,255,255,0.5);line-height:1.6;">Our specialist team is ready to guide you through every stage of your journey.</div>
+  </div>
+</div>
+</body>
+</html>
