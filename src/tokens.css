@@ -1,0 +1,74 @@
+/* Harborne Dental Collaborative — Design Tokens · Monochromatic Modern */
+
+:root {
+  /* Core palette */
+  --color-bg-dark:        #18181b;
+  --color-bg-light:       #fcfcfc;
+  --color-accent:         #c0c4c9;
+  --color-white:          #ffffff;
+  --color-text-on-accent: #18181b;
+
+  /* Derived / tints */
+  --color-accent-hover:   #a8acb2;
+  --color-accent-subtle:  rgba(192, 196, 201, 0.16);
+  --color-zinc-80:        rgba(24, 24, 27, 0.80);
+  --color-zinc-60:        rgba(24, 24, 27, 0.60);
+  --color-zinc-40:        rgba(24, 24, 27, 0.40);
+  --color-zinc-12:        rgba(24, 24, 27, 0.12);
+  --color-zinc-08:        rgba(24, 24, 27, 0.08);
+  --color-white-70:       rgba(255, 255, 255, 0.70);
+  --color-white-40:       rgba(255, 255, 255, 0.40);
+  --color-white-15:       rgba(255, 255, 255, 0.15);
+
+  /* Semantic aliases */
+  --color-bg:             var(--color-bg-light);
+  --color-surface:        var(--color-white);
+  --color-text-primary:   var(--color-bg-dark);
+  --color-text-secondary: var(--color-zinc-60);
+  --color-text-on-dark:   var(--color-white);
+  --color-border:         var(--color-zinc-12);
+  --color-border-accent:  var(--color-accent);
+  --color-cta-bg:         var(--color-accent);
+  --color-cta-text:       var(--color-text-on-accent);
+
+  /* Typography */
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-ui:      'Manrope', system-ui, sans-serif;
+
+  /* Type scale */
+  --text-xs:   0.6875rem;
+  --text-sm:   0.8125rem;
+  --text-base: 1rem;
+  --text-md:   1.125rem;
+  --text-lg:   1.375rem;
+  --text-xl:   1.75rem;
+  --text-2xl:  2.25rem;
+  --text-3xl:  3rem;
+  --text-4xl:  4rem;
+  --text-5xl:  5.5rem;
+
+  /* Spacing */
+  --space-1:  4px;  --space-2:  8px;   --space-3:  12px;
+  --space-4:  16px; --space-6:  24px;  --space-8:  32px;
+  --space-10: 40px; --space-12: 48px;  --space-16: 64px;
+  --space-20: 80px; --space-24: 96px;  --space-32: 128px;
+
+  --max-width:      1280px;
+  --max-width-text: 720px;
+
+  /* Border radius */
+  --radius-sm:   2px;
+  --radius-md:   4px;
+  --radius-lg:   8px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-subtle: 0 2px 12px rgba(24, 24, 27, 0.06);
+  --shadow-card:   0 4px 24px rgba(24, 24, 27, 0.06);
+  --shadow-raise:  0 12px 48px rgba(24, 24, 27, 0.10);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
